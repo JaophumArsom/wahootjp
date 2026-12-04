@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="แก้ไขคำถาม รูปภาพ ตัวเลือก เวลา และคะแนนของชุดคำถาม Wahoot By พี่ภูมิ" />
+    <meta name="theme-color" content="#000000" />
+    <title>Question Editor — Wahoot By พี่ภูมิ</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Cpath d='M36 8 17 36h13l-2 20 19-28H34l2-20Z' fill='%23f7f7f8'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/roblox.css" />
+  </head>
+  <body class="admin-page editor-page admin-locked">
+    <div class="admin-lock" id="adminLock">
+      <form class="admin-lock__card" id="adminLockForm" novalidate>
+        <a class="brand" href="index.html" aria-label="Wahoot By พี่ภูมิ หน้าแรก">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.2 2 4.5 13.1h6.2L9.6 22l8.9-11.2h-6.2L13.2 2Z" />
+            </svg>
+          </span>
+          <span class="brand__text">Wahoot<span> By พี่ภูมิ</span></span>
+        </a>
+
+        <span class="badge badge--primary">ADMIN ACCESS</span>
+        <h1>ใส่ PIN ผู้ดูแล</h1>
+        <p>พื้นที่จัดการชุดคำถามและดูภาพรวมเกม<br />ต้องใช้ PIN เพื่อเข้าใช้งาน</p>
+
+        <div class="field">
+          <label for="adminPinInput">PIN ผู้ดูแล</label>
+          <input
+            class="input pin-input admin-lock__pin"
+            id="adminPinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            autocomplete="off"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <div class="form-error" id="adminLockError" role="alert" hidden></div>
+
+        <button class="btn btn--primary btn--lg btn--block" type="submit">เข้าสู่โหมดผู้ดูแล</button>
+
+        <div class="admin-lock__links">
+          <a href="index.html">กลับหน้าเข้าร่วมเกม</a>
+          <a href="host.html">ไปที่ Host</a>
+        </div>
+
+        <p class="admin-lock__note">PIN นี้เป็นเพียงการป้องกันเบา ๆ ภายในเครื่อง ไม่ใช่ระบบล็อกอินจริง</p>
+      </form>
+    </div>
+
+
+    <header class="editor-topbar">
+      <div class="editor-topbar__left">
+        <a class="editor-back" href="admin.html" aria-label="กลับไปหน้า Admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </a>
+        <a class="brand" href="index.html" aria-label="Wahoot By พี่ภูมิ หน้าแรก" style="display: none" id="editorBrand">
+          <span class="brand__text">Wahoot<span> By พี่ภูมิ</span></span>
+        </a>
+        <div class="editor-title">
+          <span>Question Editor</span>
+          <h1 id="editorQuizTitle">กำลังโหลด…</h1>
+        </div>
+      </div>
+      <div class="editor-topbar__right">
+        <span class="editor-save-state" id="editorSaveState">บันทึกแล้ว</span>
+        <button class="btn btn--secondary btn--sm" type="button" id="previewQuizButton">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>ดูตัวอย่าง</span>
+        </button>
+        <a class="btn btn--primary btn--sm" href="host.html" id="editorPlayButton">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 3 14 9-14 9V3Z" />
+          </svg>
+          <span>เปิดเล่น</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="editor-body">
+      <aside class="editor-sidebar">
+        <div class="editor-quiz-card">
+          <div class="editor-quiz-card__top">
+            <span class="editor-quiz-card__emoji" id="editorQuizEmoji">✨</span>
+            <div class="editor-quiz-card__title">
+              <h2 id="editorQuizName">ชุดคำถาม</h2>
+              <p id="editorQuizDescription">—</p>
+            </div>
+          </div>
+          <div class="editor-quiz-card__meta">
+            <span><strong id="editorQuizQuestionCount">0</strong> คำถาม</span>
+            <span>อัปเดต <strong id="editorQuizUpdatedAt">—</strong></span>
+          </div>
+          <button class="btn btn--secondary btn--sm" type="button" id="editQuizMetaButton">
+            แก้ไขข้อมูลชุดคำถาม
+          </button>
+        </div>
+
+        <div class="editor-list-panel">
+          <div class="editor-list-head">
+            <h2>คำถาม <span id="editorListCount">0</span></h2>
+            <button class="icon-btn" type="button" id="addQuestionButton" aria-label="เพิ่มคำถาม">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+          <div class="editor-question-list" id="editorQuestionList"></div>
+        </div>
+      </aside>
+
+      <main class="editor-main">
+        <section class="editor-empty" id="editorEmpty">
+          <div class="editor-empty__icon">✍️</div>
+          <h2>ยังไม่มีคำถามในชุดนี้</h2>
+          <p>เริ่มเพิ่มคำถามข้อแรก กำหนดตัวเลือก คำตอบที่ถูกต้อง เวลา และคะแนนได้เลย</p>
+          <button class="btn btn--primary btn--lg" type="button" data-add-question>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            เพิ่มคำถามข้อแรก
+          </button>
+        </section>
+
+        <section class="question-editor" id="questionEditorPanel" hidden>
+          <div class="question-editor__head">
+            <div class="question-editor__head-left">
+              <span class="question-editor__number" id="questionEditorNumber">01</span>
+              <div>
+                <h2 id="questionEditorTitle">แก้ไขคำถาม</h2>
+                <p id="questionEditorSubtitle">คำถามใหม่</p>
+              </div>
+            </div>
+            <div class="question-editor__head-actions">
+              <button class="icon-btn" type="button" id="duplicateQuestionButton" aria-label="ทำสำเนาคำถาม" title="ทำสำเนา">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </button>
+              <button class="icon-btn editor-delete-btn" type="button" id="deleteQuestionButton" aria-label="ลบคำถาม" title="ลบคำถาม">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <form class="question-form" id="questionForm" novalidate>
+            <div class="form-error" id="questionFormError" role="alert" hidden></div>
+
+            <div class="question-form__section">
+              <div class="field">
+                <label for="questionTextInput">ข้อความคำถาม</label>
+                <textarea
+                  class="textarea"
+                  id="questionTextInput"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="พิมพ์คำถามที่ต้องการถาม…"
+                  required
+                ></textarea>
+                <span class="field__hint">สูงสุด 500 ตัวอักษร</span>
+              </div>
+            </div>
+
+            <div class="question-form__section">
+              <div class="form-section-head">
+                <h3>รูปภาพประกอบ <span class="field__hint">ไม่บังคับ</span></h3>
+                <span>สูงสุด 5 MB</span>
+              </div>
+              <div class="image-uploader" id="imageUploader">
+                <div class="image-uploader__preview" id="imagePreview"><span>🖼️</span></div>
+                <div class="image-uploader__body">
+                  <h4>อัปโหลดรูปสำหรับคำถามนี้</h4>
+                  <p>รูปจะถูกเก็บใน IndexedDB ซึ่งเหมาะกับไฟล์ขนาดใหญ่ และไม่ทำให้ LocalStorage เต็ม</p>
+                  <input type="file" id="questionImageInput" accept="image/*" hidden />
+                  <div class="image-uploader__actions">
+                    <button class="btn btn--secondary btn--sm" type="button" id="chooseImageButton">เลือกรูปภาพ</button>
+                    <button class="btn btn--ghost btn--sm" type="button" id="removeImageButton" hidden>เอารูปออก</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-form__section">
+              <div class="form-section-head">
+                <h3>ตัวเลือกและคำตอบที่ถูกต้อง</h3>
+                <span>2–4 ตัวเลือก</span>
+              </div>
+              <div class="option-editor-list" id="optionEditorList"></div>
+              <button class="add-option-btn" type="button" id="addOptionButton">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                เพิ่มตัวเลือก
+              </button>
+            </div>
+
+            <div class="question-form__section">
+              <div class="question-settings-grid">
+                <div class="field">
+                  <label for="questionTimeInput">เวลาในการตอบ</label>
+                  <div class="input-with-unit">
+                    <input class="input" id="questionTimeInput" type="number" min="5" max="300" step="5" value="20" required />
+                    <span>วินาที</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="questionPointsInput">คะแนนพื้นฐาน</label>
+                  <div class="input-with-unit">
+                    <input class="input" id="questionPointsInput" type="number" min="0" max="10000" step="100" value="1000" required />
+                    <span>คะแนน</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-form__section">
+              <div class="field">
+                <label for="questionExplanationInput">คำอธิบายเฉลย <span class="field__hint">ไม่บังคับ</span></label>
+                <textarea
+                  class="textarea"
+                  id="questionExplanationInput"
+                  rows="3"
+                  maxlength="600"
+                  placeholder="อธิบายเพิ่มเติมเมื่อเปิดเฉลย…"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question-form__footer">
+              <button class="btn btn--ghost" type="button" id="resetQuestionButton">ยกเลิกการแก้ไข</button>
+              <div class="question-form__footer-right">
+                <button class="btn btn--secondary" type="button" id="previewQuestionButton">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  ดูตัวอย่าง
+                </button>
+                <button class="btn btn--primary" type="submit" id="saveQuestionButton">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+                    <path d="M17 21v-8H7v8M7 3v5h8" />
+                  </svg>
+                  บันทึกคำถาม
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="quizMetaModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quizMetaTitle">
+        <button class="icon-btn modal__close" type="button" data-close-modal="quizMetaModal" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="modal-head">
+          <div>
+            <h2 id="quizMetaTitle">แก้ไขข้อมูลชุดคำถาม</h2>
+            <p>ชื่อและรายละเอียดที่ผู้เล่นจะเห็น</p>
+          </div>
+        </div>
+        <form id="quizMetaForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="metaQuizTitle">ชื่อชุดคำถาม</label>
+              <input class="input" id="metaQuizTitle" maxlength="80" required />
+            </div>
+            <div class="field">
+              <label for="metaQuizDescription">คำอธิบาย</label>
+              <textarea class="textarea" id="metaQuizDescription" maxlength="240" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <span class="field-label">ไอคอน</span>
+              <div class="emoji-select" id="metaEmojiSelect">
+                <label class="emoji-option"><input type="radio" name="metaEmoji" value="🔬" /><span>🔬</span></label>
+                <label class="emoji-option"><input type="radio" name="metaEmoji" value="🌍" /><span>🌍</span></label>
+                <label class="emoji-option"><input type="radio" name="metaEmoji" value="💻" /><span>💻</span></label>
+                <label class="emoji-option"><input type="radio" name="metaEmoji" value="🎯" /><span>🎯</span></label>
+                <label class="emoji-option"><input type="radio" name="metaEmoji" value="📚" /><span>📚</span></label>
+                <label class="emoji-option"><input type="radio" name="metaEmoji" value="🧠" /><span>🧠</span></label>
+                <label class="emoji-option"><input type="radio" name="metaEmoji" value="🎵" /><span>🎵</span></label>
+                <label class="emoji-option"><input type="radio" name="metaEmoji" value="✨" /><span>✨</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">ธีมสี</span>
+              <div class="theme-select" id="metaThemeSelect">
+                <label class="theme-option"><input type="radio" name="metaTheme" value="violet" /><span>ม่วง</span></label>
+                <label class="theme-option"><input type="radio" name="metaTheme" value="teal" /><span>เขียวน้ำทะเล</span></label>
+                <label class="theme-option"><input type="radio" name="metaTheme" value="pink" /><span>ชมพู</span></label>
+                <label class="theme-option"><input type="radio" name="metaTheme" value="yellow" /><span>เหลือง</span></label>
+              </div>
+            </div>
+            <div class="form-error" id="quizMetaError" role="alert" hidden></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--ghost" type="button" data-close-modal="quizMetaModal">ยกเลิก</button>
+            <button class="btn btn--primary" type="submit">บันทึกข้อมูล</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="previewModal" hidden>
+      <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+        <button class="icon-btn modal__close" type="button" data-close-modal="previewModal" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="modal-head">
+          <div>
+            <h2 id="previewModalTitle">ตัวอย่างคำถาม</h2>
+            <p>มุมมองที่ผู้เล่นจะเห็น (แสดงคำตอบที่ถูกต้องด้วยสำหรับ Admin)</p>
+          </div>
+        </div>
+        <div class="preview-question" id="previewQuestionContent"></div>
+      </div>
+    </div>
+
+    <script type="module" src="js/editor.js"></script>
+  </body>
+</html>

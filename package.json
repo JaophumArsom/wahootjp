@@ -1,0 +1,15 @@
+{
+  "name": "quizbattle-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kahoot-style local multiplayer quiz game built with vanilla HTML, CSS and JavaScript.",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.0"
+  }
+}

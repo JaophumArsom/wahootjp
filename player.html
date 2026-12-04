@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="เข้าร่วมเกมตอบคำถาม Wahoot By พี่ภูมิ ด้วย PIN ห้อง" />
+    <meta name="theme-color" content="#000000" />
+    <title>เข้าร่วมเกม — Wahoot By พี่ภูมิ</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Cpath d='M36 8 17 36h13l-2 20 19-28H34l2-20Z' fill='%23f7f7f8'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/player.css" />
+    <link rel="stylesheet" href="css/roblox.css" />
+  </head>
+  <body class="player-page">
+    <div class="player-shell">
+      <header class="player-topbar">
+        <div class="player-topbar__inner">
+          <a class="brand" href="index.html" aria-label="Wahoot By พี่ภูมิ หน้าแรก">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.2 2 4.5 13.1h6.2L9.6 22l8.9-11.2h-6.2L13.2 2Z" />
+              </svg>
+            </span>
+            <span class="brand__text">Wahoot<span> By พี่ภูมิ</span></span>
+          </a>
+          <div class="player-topbar__right">
+            <span class="player-topbar__pin" id="playerTopbarPin" hidden>
+              PIN <strong id="playerTopbarPinValue">—</strong>
+            </span>
+            <button class="player-topbar__leave" type="button" id="leaveButton" aria-label="ออกจากห้อง" title="ออกจากห้อง" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <path d="m16 17 5-5-5-5M21 12H9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="player-main">
+        <section class="join-view" id="joinView">
+          <div class="join-layout">
+            <div class="join-info">
+              <a class="brand" href="index.html">
+                <span class="brand__mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13.2 2 4.5 13.1h6.2L9.6 22l8.9-11.2h-6.2L13.2 2Z" />
+                  </svg>
+                </span>
+                <span class="brand__text">Wahoot<span> By พี่ภูมิ</span></span>
+              </a>
+              <div class="join-info__copy">
+                <span>🎮 PLAYER ENTRY</span>
+                <h2>พร้อมประชันความรู้แล้วหรือยัง?</h2>
+                <p>
+                  ใส่ PIN 6 หลักจากหน้าจอ Host แล้วตั้งชื่อเล่นของคุณ
+                  เตรียมตัวตอบคำถามให้ไวที่สุด!
+                </p>
+              </div>
+              <div class="join-info__features">
+                <div class="join-feature">เห็นคำถามและเวลาแบบเรียลไทม์</div>
+                <div class="join-feature">ลุ้นคะแนนตามความเร็วในการตอบ</div>
+                <div class="join-feature">รีเฟรชหน้าได้โดยไม่เสียสิทธิ์</div>
+              </div>
+            </div>
+
+            <div class="join-card">
+              <div class="join-card__head">
+                <a class="brand" href="index.html">
+                  <span class="brand__mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M13.2 2 4.5 13.1h6.2L9.6 22l8.9-11.2h-6.2L13.2 2Z" />
+                    </svg>
+                  </span>
+                  <span class="brand__text">Wahoot<span> By พี่ภูมิ</span></span>
+                </a>
+                <h1>เข้าร่วมเกม</h1>
+                <p>กรอก PIN จากหน้าจอ Host และตั้งชื่อเล่น</p>
+              </div>
+
+              <form class="join-form" id="joinForm" novalidate>
+                <div class="field">
+                  <label for="joinPin">PIN ห้อง 6 หลัก</label>
+                  <input
+                    class="input pin-input"
+                    id="joinPin"
+                    name="pin"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    placeholder="000000"
+                    aria-describedby="joinPinHint"
+                    required
+                  />
+                  <span class="field__hint" id="joinPinHint">ดู PIN ได้จาก Waiting Room ของ Host</span>
+                </div>
+
+                <div class="field">
+                  <label for="joinName">ชื่อเล่นของคุณ</label>
+                  <input
+                    class="input"
+                    id="joinName"
+                    name="name"
+                    type="text"
+                    maxlength="24"
+                    autocomplete="nickname"
+                    placeholder="เช่น ปลาทูสายฟ้า"
+                    required
+                  />
+                  <span class="field__hint">2–24 ตัวอักษร และต้องไม่ซ้ำกับคนอื่นในห้อง</span>
+                </div>
+
+                <div id="joinAvatarPicker"></div>
+
+                <div class="form-error" id="joinError" role="alert" hidden></div>
+
+                <button class="btn btn--primary btn--lg btn--block" type="submit" id="joinButton">
+                  เข้าร่วมห้อง
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </form>
+
+              <div class="join-room-preview" id="roomPreview" hidden></div>
+
+              <div class="join-local-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>โหมด Local: ต้องเปิด Host ไว้ในเบราว์เซอร์เดียวกัน และใช้ได้หลายแท็บบนเครื่องนี้เท่านั้น</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="waiting-view" id="waitingView" hidden>
+          <div class="waiting-card">
+            <div class="waiting-avatar-wrap">
+              <span id="waitingAvatar"></span>
+            </div>
+            <span class="badge badge--live badge--green">รอ Host เริ่มเกม</span>
+            <h1 id="waitingName">ผู้เล่น</h1>
+            <p>คุณอยู่ในห้องแล้ว เตรียมตัวให้พร้อม!</p>
+            <div class="waiting-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="waiting-pin">
+              PIN ห้อง <strong id="waitingPin">000000</strong>
+            </div>
+          </div>
+
+          <div class="waiting-roster">
+            <div class="waiting-roster__head">
+              <h2>ผู้เล่นในห้อง</h2>
+              <span id="waitingPlayerCount">1 คน</span>
+            </div>
+            <div class="waiting-roster__list" id="waitingPlayers" aria-live="polite"></div>
+          </div>
+
+          <div class="waiting-tip">
+            <span>💡</span>
+            <div>เปิดหน้านี้ค้างไว้ ห้ามปิดแท็บ หากเผลอรีเฟรช ระบบจะพาคุณกลับเข้าห้องเดิมอัตโนมัติ</div>
+          </div>
+        </section>
+
+        <section class="player-game" id="gameView" hidden>
+          <div class="player-gamebar">
+            <div class="gamebar-block">
+              <span class="gamebar-label">อันดับ</span>
+              <span class="gamebar-value">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2 15 9l7.5.6-5.7 4.9 1.7 7.3L12 17.9 5.5 21.8l1.7-7.3L1.5 9.6 9 9l3-7Z" />
+                </svg>
+                <span id="playerRank">—</span>
+              </span>
+            </div>
+            <div class="gamebar-block gamebar-block--center">
+              <span class="gamebar-label" id="playerGamePhase">ข้อ 1 / 1</span>
+              <span class="gamebar-value gamebar-score" id="playerScore">0</span>
+              <div class="gamebar-progress"><span id="playerProgressBar" style="width: 0%"></span></div>
+            </div>
+            <div class="gamebar-block gamebar-block--right">
+              <span class="gamebar-label">สถานะ</span>
+              <span class="gamebar-value" id="playerConnectionStatus">เชื่อมต่อ</span>
+            </div>
+          </div>
+          <div class="player-stage" id="playerStage" aria-live="polite"></div>
+        </section>
+
+        <section class="player-result" id="resultView" hidden>
+          <div class="player-result-hero">
+            <span class="result-kicker">🏁 GAME FINISHED</span>
+            <span class="result-rank-label">อันดับสุดท้ายของคุณ</span>
+            <span class="player-result-avatar" id="playerResultAvatar"></span>
+            <strong class="player-result-rank" id="playerResultRank">—</strong>
+            <h1 class="player-result-name" id="playerResultName">ผู้เล่น</h1>
+            <div class="player-result-score"><strong id="playerResultScore">0</strong><span>คะแนน</span></div>
+          </div>
+
+          <div class="player-result-body">
+            <div class="player-result-card">
+              <h2>สถิติของคุณ</h2>
+              <div class="player-result-stats">
+                <div class="player-stat-box">
+                  <strong id="playerResultCorrect">0</strong>
+                  <span>ตอบถูก</span>
+                </div>
+                <div class="player-stat-box">
+                  <strong id="playerResultTotal">0</strong>
+                  <span>คำถาม</span>
+                </div>
+                <div class="player-stat-box">
+                  <strong id="playerResultAccuracy">0%</strong>
+                  <span>ความแม่นยำ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-result-card">
+              <h2>สรุปอันดับ</h2>
+              <div class="mini-podium" id="playerResultPodium"></div>
+              <div class="leaderboard-list" id="playerFinalList"></div>
+            </div>
+
+            <div class="player-result-actions">
+              <button class="btn btn--primary btn--lg" type="button" id="playAgainButton">
+                เข้าร่วมห้องใหม่
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+              <a class="btn btn--secondary" href="index.html">กลับหน้าแรก</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="player-footer">Wahoot By พี่ภูมิ · Local Multiplayer · ใช้ได้บนเบราว์เซอร์เครื่องนี้</footer>
+    </div>
+
+    <div class="connection-banner" id="connectionBanner" hidden></div>
+
+    <div class="player-overlay" id="playerOverlay" hidden>
+      <div class="player-overlay__card">
+        <span class="spinner" id="playerOverlaySpinner"></span>
+        <h2 id="playerOverlayTitle">กำลังเชื่อมต่อ…</h2>
+        <p id="playerOverlayText">กำลังพาคุณกลับเข้าห้องเดิม</p>
+        <button class="btn btn--secondary" type="button" id="playerOverlayAction" hidden>กลับหน้าเข้าร่วม</button>
+      </div>
+    </div>
+
+    <script type="module" src="js/player.js"></script>
+  </body>
+</html>

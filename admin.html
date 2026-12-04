@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="จัดการชุดคำถามและดูภาพรวมเกม Wahoot By พี่ภูมิ" />
+    <meta name="theme-color" content="#000000" />
+    <title>Admin Dashboard — Wahoot By พี่ภูมิ</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Cpath d='M36 8 17 36h13l-2 20 19-28H34l2-20Z' fill='%23f7f7f8'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/roblox.css" />
+  </head>
+  <body class="admin-page admin-locked">
+    <div class="admin-lock" id="adminLock">
+      <form class="admin-lock__card" id="adminLockForm" novalidate>
+        <a class="brand" href="index.html" aria-label="Wahoot By พี่ภูมิ หน้าแรก">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.2 2 4.5 13.1h6.2L9.6 22l8.9-11.2h-6.2L13.2 2Z" />
+            </svg>
+          </span>
+          <span class="brand__text">Wahoot<span> By พี่ภูมิ</span></span>
+        </a>
+
+        <span class="badge badge--primary">ADMIN ACCESS</span>
+        <h1>ใส่ PIN ผู้ดูแล</h1>
+        <p>พื้นที่จัดการชุดคำถามและดูภาพรวมเกม<br />ต้องใช้ PIN เพื่อเข้าใช้งาน</p>
+
+        <div class="field">
+          <label for="adminPinInput">PIN ผู้ดูแล</label>
+          <input
+            class="input pin-input admin-lock__pin"
+            id="adminPinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            autocomplete="off"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <div class="form-error" id="adminLockError" role="alert" hidden></div>
+
+        <button class="btn btn--primary btn--lg btn--block" type="submit">เข้าสู่โหมดผู้ดูแล</button>
+
+        <div class="admin-lock__links">
+          <a href="index.html">กลับหน้าเข้าร่วมเกม</a>
+          <a href="host.html">ไปที่ Host</a>
+        </div>
+
+        <p class="admin-lock__note">PIN นี้เป็นเพียงการป้องกันเบา ๆ ภายในเครื่อง ไม่ใช่ระบบล็อกอินจริง</p>
+      </form>
+    </div>
+
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar" id="adminSidebar" aria-label="เมนูผู้ดูแล">
+        <div class="admin-sidebar__brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.2 2 4.5 13.1h6.2L9.6 22l8.9-11.2h-6.2L13.2 2Z" />
+              </svg>
+            </span>
+            <span class="brand__text">Wahoot<span> By พี่ภูมิ</span></span>
+          </a>
+        </div>
+
+        <span class="sidebar-label">พื้นที่ทำงาน</span>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link is-active" href="admin.html#overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            ภาพรวม
+          </a>
+          <a class="sidebar-link" href="#quizzes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            </svg>
+            ชุดคำถาม
+          </a>
+          <a class="sidebar-link" href="#active-games">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            เกมที่ใช้งาน
+          </a>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <span class="sidebar-label">ทางลัด</span>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="#host" data-open-host>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 3 14 9-14 9V3Z" />
+            </svg>
+            ห้องเกม / Host
+          </a>
+          <a class="sidebar-link" href="player.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <path d="m10 17 5-5-5-5M15 12H3" />
+            </svg>
+            เปิด Player
+          </a>
+          <a class="sidebar-link sidebar-link--external" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
+            กลับหน้าแรก
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="local-mode-card">
+            <span class="badge badge--primary">LOCAL MODE</span>
+            <strong>ข้อมูลอยู่ในเครื่องนี้</strong>
+            <p>ชุดคำถามและรูปภาพถูกเก็บใน LocalStorage และ IndexedDB ไม่มีการส่งข้อมูลออกอินเทอร์เน็ต</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="admin-sidebar-overlay" id="adminSidebarOverlay" hidden></div>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-topbar__left">
+            <button class="icon-btn admin-menu-btn" type="button" id="adminMenuButton" aria-label="เปิดเมนู" aria-controls="adminSidebar" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+            <div class="admin-topbar__title">
+              <span>Admin workspace</span>
+              <h1>จัดการคำถามและเกม</h1>
+            </div>
+          </div>
+          <div class="admin-topbar__actions">
+            <a class="btn btn--secondary btn--sm" href="#host" data-open-host>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 3 14 9-14 9V3Z" />
+              </svg>
+              <span>สร้างเกม</span>
+            </a>
+            <button class="btn btn--primary btn--sm" type="button" data-create-quiz>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>สร้างชุดคำถาม</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="admin-content" id="overview">
+          <section class="admin-welcome">
+            <div class="admin-welcome__copy">
+              <span class="badge">ADMIN DASHBOARD</span>
+              <h2>พร้อมสร้างประสบการณ์ใหม่หรือยัง?</h2>
+              <p>
+                จัดการชุดคำถาม เพิ่มรูปภาพ ตั้งเวลาและคะแนน ทุกอย่างบันทึกอยู่ในเครื่องนี้ทันที
+              </p>
+            </div>
+            <div class="admin-welcome__actions">
+              <button class="btn btn--primary" type="button" data-create-quiz>สร้างชุดคำถาม</button>
+              <a class="btn btn--ghost" href="#host" data-open-host>เปิดห้องเกม</a>
+            </div>
+          </section>
+
+          <div class="admin-stats">
+            <div class="admin-stat">
+              <span class="admin-stat__icon">📚</span>
+              <div>
+                <strong class="admin-stat__value" id="statQuizCount">—</strong>
+                <span class="admin-stat__label">ชุดคำถามทั้งหมด</span>
+              </div>
+            </div>
+            <div class="admin-stat">
+              <span class="admin-stat__icon">❓</span>
+              <div>
+                <strong class="admin-stat__value" id="statQuestionCount">—</strong>
+                <span class="admin-stat__label">คำถามทั้งหมด</span>
+              </div>
+            </div>
+            <div class="admin-stat">
+              <span class="admin-stat__icon">🎮</span>
+              <div>
+                <strong class="admin-stat__value" id="statActiveRooms">—</strong>
+                <span class="admin-stat__label">ห้องที่กำลังใช้งาน</span>
+              </div>
+            </div>
+            <div class="admin-stat">
+              <span class="admin-stat__icon">🖼️</span>
+              <div>
+                <strong class="admin-stat__value" id="statImages">—</strong>
+                <span class="admin-stat__label">รูปภาพที่อัปโหลด</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="admin-section" id="quizzes">
+            <div class="admin-section__head">
+              <div>
+                <h2>ชุดคำถาม</h2>
+                <p>สร้าง แก้ไข ทำสำเนา หรือเปิดเล่นได้ทันที</p>
+              </div>
+              <div class="admin-section__actions">
+                <button class="btn btn--secondary btn--sm" type="button" id="refreshQuizzesButton">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  รีเฟรช
+                </button>
+                <button class="btn btn--primary btn--sm" type="button" data-create-quiz>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  สร้างใหม่
+                </button>
+              </div>
+            </div>
+            <div class="quiz-grid" id="quizGrid" aria-live="polite"></div>
+          </section>
+
+          <section class="admin-section" id="active-games">
+            <div class="admin-section__head">
+              <div>
+                <h2>เกมที่กำลังใช้งาน</h2>
+                <p>ห้องที่เปิดอยู่ในเบราว์เซอร์นี้ (อัปเดตทุก 10 วินาที)</p>
+              </div>
+              <span class="badge badge--green" id="activeRoomBadge">0 ห้อง</span>
+            </div>
+            <div class="active-game-list" id="activeGameList" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <div class="admin-host-view" id="hostView" hidden>
+          <div class="admin-host-view__bar">
+            <div>
+              <span class="badge badge--primary">HOST</span>
+              <strong>สร้างห้องและควบคุมเกม</strong>
+            </div>
+            <button class="btn btn--secondary btn--sm" type="button" data-admin-view="dashboard">
+              กลับแดชบอร์ด
+            </button>
+          </div>
+          <iframe
+            id="hostFrame"
+            title="ห้องเกม Host"
+            loading="lazy"
+            allow="clipboard-write"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="quizModal" hidden>
+      <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+        <button class="icon-btn modal__close" type="button" data-close-modal="quizModal" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="modal-head">
+          <div>
+            <h2 id="quizModalTitle">สร้างชุดคำถามใหม่</h2>
+            <p>ตั้งชื่อและรายละเอียดเบื้องต้น จากนั้นเพิ่มคำถามได้ในหน้าถัดไป</p>
+          </div>
+        </div>
+
+        <form id="quizForm" novalidate>
+          <input type="hidden" id="quizIdInput" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="quizTitleInput">ชื่อชุดคำถาม</label>
+              <input class="input" id="quizTitleInput" maxlength="80" placeholder="เช่น วิทยาศาสตร์น่ารู้" required />
+            </div>
+            <div class="field">
+              <label for="quizDescriptionInput">คำอธิบาย <span class="field__hint">ไม่บังคับ</span></label>
+              <textarea class="textarea" id="quizDescriptionInput" maxlength="240" rows="3" placeholder="อธิบายสั้น ๆ เกี่ยวกับชุดคำถามนี้"></textarea>
+            </div>
+            <div class="field">
+              <span class="field-label">ไอคอน</span>
+              <div class="emoji-select" id="emojiSelect">
+                <label class="emoji-option"><input type="radio" name="quizEmoji" value="🔬" checked /><span>🔬</span></label>
+                <label class="emoji-option"><input type="radio" name="quizEmoji" value="🌍" /><span>🌍</span></label>
+                <label class="emoji-option"><input type="radio" name="quizEmoji" value="💻" /><span>💻</span></label>
+                <label class="emoji-option"><input type="radio" name="quizEmoji" value="🎯" /><span>🎯</span></label>
+                <label class="emoji-option"><input type="radio" name="quizEmoji" value="📚" /><span>📚</span></label>
+                <label class="emoji-option"><input type="radio" name="quizEmoji" value="🧠" /><span>🧠</span></label>
+                <label class="emoji-option"><input type="radio" name="quizEmoji" value="🎵" /><span>🎵</span></label>
+                <label class="emoji-option"><input type="radio" name="quizEmoji" value="✨" /><span>✨</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">ธีมสี</span>
+              <div class="theme-select">
+                <label class="theme-option"><input type="radio" name="quizTheme" value="violet" checked /><span>ม่วง</span></label>
+                <label class="theme-option"><input type="radio" name="quizTheme" value="teal" /><span>เขียวน้ำทะเล</span></label>
+                <label class="theme-option"><input type="radio" name="quizTheme" value="pink" /><span>ชมพู</span></label>
+                <label class="theme-option"><input type="radio" name="quizTheme" value="yellow" /><span>เหลือง</span></label>
+              </div>
+            </div>
+            <div class="form-error" id="quizFormError" role="alert" hidden></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--ghost" type="button" data-close-modal="quizModal">ยกเลิก</button>
+            <button class="btn btn--primary" type="submit" id="quizSubmitButton">สร้างและไปเพิ่มคำถาม</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="previewQuizModal" hidden>
+      <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="previewQuizModalTitle">
+        <button class="icon-btn modal__close" type="button" data-close-modal="previewQuizModal" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="modal-head">
+          <div>
+            <h2 id="previewQuizModalTitle">ตัวอย่างชุดคำถาม</h2>
+            <p>มุมมองสำหรับ Admin ซึ่งแสดงคำตอบที่ถูกต้อง</p>
+          </div>
+        </div>
+        <div class="preview-question" id="previewQuizContent"></div>
+      </div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>
