@@ -61,8 +61,7 @@ export const firebaseConfig = {
       "messages": {
         ".read": true,
         ".write": true,
-        ".indexOn": ["fbAt"],
-        ".validate": "newData.hasChildren(['type', 'pin', 'sentAt'])"
+        ".indexOn": ["fbAt"]
       }
     },
     "quizzes": { ".read": true, ".write": true },

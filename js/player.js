@@ -285,7 +285,7 @@ async function joinGame(event) {
     if (joined) return;
     joining = false;
     setButtonBusy(button, false);
-    setJoinError('ไม่พบ Host ที่เปิดอยู่ ตรวจสอบว่าเปิดหน้า Host ไว้ในเบราว์เซอร์เดียวกัน');
+    setJoinError('ไม่พบห้องนี้ ตรวจสอบรหัสห้องและสถานะของ Host อีกครั้ง');
     local.pin = null;
     local.token = null;
     local.name = null;
@@ -1137,7 +1137,7 @@ async function init() {
     console.error('[player] Communication unavailable', error);
     showToast('ไม่สามารถเปิดช่องทางสื่อสารได้ กรุณารีเฟรชหน้า', 'error', 6000);
     $('#joinButton').disabled = true;
-    setJoinError('เบราว์เซอร์ไม่สามารถเปิดช่องทาง Local Multiplayer ได้');
+    setJoinError('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต');
   }
 
   const queryPin = readQueryParam('pin');
